@@ -1,0 +1,7 @@
+.vs/
+*.sqlite
+*.db-journal
+bin/
+obj/
+*.user
+*.suo

@@ -1,0 +1,291 @@
+CREATE DATABASE BidNile;
+GO
+USE BidNile;
+GO
+
+CREATE SCHEMA Accounts;
+GO
+CREATE SCHEMA Logistics;
+GO
+CREATE SCHEMA Catalog;
+GO
+CREATE SCHEMA Auctions;
+GO
+
+CREATE TABLE Accounts.City
+(
+    Id INT IDENTITY
+        CONSTRAINT PK_City PRIMARY KEY,
+    Name NVARCHAR(60) NOT NULL,
+    CountryCode CHAR(2) NOT NULL,
+    CONSTRAINT UQ_City_Name_CountryCode UNIQUE (Name, CountryCode)
+);
+
+CREATE TABLE Accounts.Member
+(
+    Id UNIQUEIDENTIFIER NOT NULL
+        CONSTRAINT PK_Member PRIMARY KEY
+        CONSTRAINT DF_Member_Id DEFAULT NEWID(),
+    FullName NVARCHAR(100) NOT NULL,
+    Email VARCHAR(254) NOT NULL
+        CONSTRAINT UQ_Member_Email UNIQUE,
+    Phone CHAR(16) NOT NULL,
+    NationalId VARCHAR(20) NOT NULL
+        CONSTRAINT UQ_Member_NationalId UNIQUE,
+    IsVerified BIT NOT NULL
+        CONSTRAINT DF_Member_IsVerified DEFAULT 0,
+    BirthDate DATE NOT NULL
+        CONSTRAINT Member_Age CHECK (DATEDIFF(YEAR, BirthDate, GETDATE()) >= 18),
+    RegisteredAt DATETIMEOFFSET(3) NOT NULL
+        CONSTRAINT DF_Member_RegisteredAt DEFAULT SYSUTCDATETIME(),
+    CityId INT NOT NULL,
+    InvitedByMemberId UNIQUEIDENTIFIER NULL
+);
+
+CREATE TABLE Accounts.Wallet
+(
+    MemberId UNIQUEIDENTIFIER NOT NULL
+        CONSTRAINT PK_Wallet PRIMARY KEY,
+    Balance DECIMAL(12, 2) NOT NULL
+        CONSTRAINT DF_Wallet_Balance DEFAULT 0.00
+        CONSTRAINT CK_Wallet_Balance CHECK (Balance >= 0 AND Balance <= 9999999999.99),
+    HeldAmount DECIMAL(12, 2) NOT NULL
+        CONSTRAINT DF_Wallet_HeldAmount DEFAULT 0.00,
+    Code CHAR(3) NOT NULL
+        CONSTRAINT DF_Wallet_Code DEFAULT 'EGP',
+    LastUpdatedAt DATETIME2(3) NOT NULL
+        CONSTRAINT DF_Wallet_LastUpdatedAt DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT CK_Wallet_HeldAmount CHECK (HeldAmount >= 0 AND HeldAmount <= Balance)
+);
+
+CREATE TABLE Logistics.Warehouse
+(
+    Id INT NOT NULL IDENTITY
+        CONSTRAINT PK_Warehouse PRIMARY KEY,
+    Name NVARCHAR(80) NOT NULL
+        CONSTRAINT UN_Nam_WareHous UNIQUE,
+    Latitude FLOAT NOT NULL
+        CONSTRAINT Ch_Latid_Ware CHECK (Latitude BETWEEN -90 AND 90),
+    Longitude FLOAT NOT NULL
+        CONSTRAINT Ch_Long_Ware CHECK (Longitude BETWEEN -180 AND 180),
+    Capacity INT NOT NULL
+        CONSTRAINT Ch_Cap_War CHECK (Capacity > 0),
+    ManagedId UNIQUEIDENTIFIER NULL
+        CONSTRAINT UQ_MangId_War UNIQUE,
+    StartMang DATE NULL,
+    CityId INT NOT NULL,
+    CONSTRAINT CH_Mang_Start CHECK (
+        (ManagedId IS NOT NULL AND StartMang IS NOT NULL)
+        OR (ManagedId IS NULL AND StartMang IS NULL)
+    )
+);
+
+CREATE TABLE Logistics.Employee
+(
+    MemId UNIQUEIDENTIFIER NOT NULL
+        CONSTRAINT PK_Employee PRIMARY KEY,
+    WareId INT NOT NULL
+);
+
+CREATE TABLE Catalog.Catalogue
+(
+    Id INT IDENTITY PRIMARY KEY,
+    Code CHAR(3) NOT NULL
+        CONSTRAINT U_CD_CAT UNIQUE,
+    NameEg VARCHAR(50) NOT NULL
+        CONSTRAINT U_NM_CAT UNIQUE,
+    NameAr NVARCHAR(50) NULL,
+    Commission DECIMAL(4,2) NOT NULL
+        CONSTRAINT CH_COM_CAT CHECK (Commission BETWEEN 0 AND 30),
+    ParentCt INT NULL
+);
+
+CREATE TABLE Catalog.Item
+(
+    Id INT IDENTITY PRIMARY KEY,
+    Title NVARCHAR(150) NOT NULL,
+    Score TINYINT NOT NULL
+        CONSTRAINT CH_SC_ITM CHECK (Score BETWEEN 1 AND 10),
+    Description NVARCHAR(MAX) NULL,
+    SpecJson NVARCHAR(MAX) NOT NULL
+        CONSTRAINT CH_SPJ_ITM CHECK (ISJSON(SpecJson) = 1),
+    SellerId UNIQUEIDENTIFIER NOT NULL,
+    CATId INT NOT NULL,
+    WRHId INT NULL,
+    ListDate DATETIMEOFFSET NOT NULL
+        CONSTRAINT DF_LD_ITM DEFAULT SYSUTCDATETIME(),
+    InspId UNIQUEIDENTIFIER NULL,
+    CONSTRAINT CH_INID_DT CHECK (InspId IS NULL OR SellerId <> InspId)
+);
+
+CREATE TABLE Catalog.Photo
+(
+    Position INT NOT NULL
+        CONSTRAINT CH_PS_PH CHECK (Position BETWEEN 1 AND 20),
+    ItmId INT NOT NULL,
+    Url VARCHAR(500) NOT NULL,
+    MainPh BIT NOT NULL
+        CONSTRAINT DF_MNP_PH DEFAULT 0,
+    CONSTRAINT PK_POS_ITM_PH PRIMARY KEY (Position, ItmId)
+);
+
+CREATE TABLE Auctions.Auction
+(
+    Id INT NOT NULL
+        CONSTRAINT PK_Auction PRIMARY KEY,
+    ITID INT NOT NULL,
+    StrPrice DECIMAL(12,2) NOT NULL
+        CONSTRAINT CH_SPR_AC CHECK (StrPrice > 0),
+    ResPric DECIMAL(12,2) NULL,
+    BidIncr SMALLINT NOT NULL
+        CONSTRAINT DF_BIC_AC DEFAULT 50,
+    Status VARCHAR(50) NOT NULL
+        CONSTRAINT DF_ST_AC DEFAULT 'Draft',
+        CONSTRAINT CH_ST_AC CHECK (Status IN ('Draft', 'Live', 'Ended', 'Cancelled')),
+    StrDate DATETIMEOFFSET NOT NULL,
+    EndDate DATETIMEOFFSET NOT NULL,
+    CONSTRAINT CH_RSRP_AC CHECK (ResPric IS NULL OR ResPric >= StrPrice),
+    CONSTRAINT CH_ED_AC CHECK (EndDate > StrDate)
+);
+
+CREATE TABLE Auctions.Bid
+(
+    Id BIGINT IDENTITY PRIMARY KEY,
+    IpAdrr VARCHAR(45) NOT NULL,
+    PlacDate DATETIMEOFFSET NOT NULL
+        CONSTRAINT DF_PLD_BID DEFAULT SYSUTCDATETIME(),
+    MbId UNIQUEIDENTIFIER NOT NULL,
+    AcId INT NOT NULL,
+    Amount DECIMAL(12, 2) NOT NULL
+        CONSTRAINT CH_AM_BID CHECK (Amount > 0),
+    CONSTRAINT U_AM_BID UNIQUE (Amount, AcId)
+);
+
+CREATE TABLE Auctions.Follower
+(
+    MfId UNIQUEIDENTIFIER NOT NULL,
+    AcId INT NOT NULL,
+    StrtFoll DATETIMEOFFSET NOT NULL
+        CONSTRAINT DF_SFD_BID DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_ACID_MFID_BID PRIMARY KEY (AcId, MfId)
+);
+GO
+
+-- 3.1
+ALTER TABLE Accounts.Member
+ADD
+    CONSTRAINT FK_Member_City FOREIGN KEY (CityId) REFERENCES Accounts.City(Id) ON DELETE NO ACTION,
+    CONSTRAINT FK_Member_InvitedBy FOREIGN KEY (InvitedByMemberId) REFERENCES Accounts.Member(Id) ON DELETE NO ACTION;
+
+ALTER TABLE Accounts.Wallet
+ADD
+    CONSTRAINT FK_Wallet_Member FOREIGN KEY (MemberId) REFERENCES Accounts.Member(Id) ON DELETE NO ACTION;
+
+ALTER TABLE Logistics.Warehouse
+ADD
+    CONSTRAINT FK_WAR_City FOREIGN KEY (CityId) REFERENCES Accounts.City(Id) ON DELETE NO ACTION,
+    CONSTRAINT FK_MangId_War FOREIGN KEY (ManagedId) REFERENCES Logistics.Employee(MemId) ON DELETE NO ACTION;
+
+ALTER TABLE Logistics.Employee
+ADD
+    CONSTRAINT FK_MemId_Empl FOREIGN KEY (MemId) REFERENCES Accounts.Member(Id) ON DELETE NO ACTION,
+    CONSTRAINT FK_WAR_EMPL FOREIGN KEY (WareId) REFERENCES Logistics.Warehouse(Id) ON DELETE NO ACTION;
+
+ALTER TABLE Catalog.Catalogue
+ADD
+    CONSTRAINT FK_PR_CT FOREIGN KEY (ParentCt) REFERENCES Catalog.Catalogue(Id) ON DELETE NO ACTION;
+
+ALTER TABLE Catalog.Item
+ADD
+    CONSTRAINT FK_SID_ITM FOREIGN KEY (SellerId) REFERENCES Accounts.Member(Id) ON DELETE NO ACTION,
+    CONSTRAINT FK_CID_ITM FOREIGN KEY (CATId) REFERENCES Catalog.Catalogue(Id) ON DELETE NO ACTION,
+    CONSTRAINT FK_WID_ITM FOREIGN KEY (WRHId) REFERENCES Logistics.Warehouse(Id) ON DELETE NO ACTION,
+    CONSTRAINT FK_INID_ITM FOREIGN KEY (InspId) REFERENCES Logistics.Employee(MemId) ON DELETE NO ACTION;
+
+ALTER TABLE Catalog.Photo
+ADD
+    CONSTRAINT FK_ITM_PH FOREIGN KEY (ItmId) REFERENCES Catalog.Item(Id) ON DELETE CASCADE;
+
+ALTER TABLE Auctions.Auction
+ADD
+    CONSTRAINT FK_ITD_AC FOREIGN KEY (ITID) REFERENCES Catalog.Item(Id) ON DELETE NO ACTION;
+
+ALTER TABLE Auctions.Bid
+ADD
+    CONSTRAINT FK_MBD_BID FOREIGN KEY (MbId) REFERENCES Accounts.Member(Id) ON DELETE NO ACTION,
+    CONSTRAINT FK_ACD_BID FOREIGN KEY (AcId) REFERENCES Auctions.Auction(Id) ON DELETE NO ACTION;
+
+ALTER TABLE Auctions.Follower
+ADD
+    CONSTRAINT FK_MFD_BID FOREIGN KEY (MfId) REFERENCES Accounts.Member(Id) ON DELETE NO ACTION,
+    CONSTRAINT FK_ACD_FOLL FOREIGN KEY (AcId) REFERENCES Auctions.Auction(Id) ON DELETE NO ACTION;
+GO
+
+-- 3.2
+ALTER TABLE Accounts.Member
+ADD
+    AppLan CHAR(2) NOT NULL
+        CONSTRAINT DF_APP_MEB DEFAULT 'ar',
+    CONSTRAINT CH_APP_MEB CHECK (AppLan IN ('ar', 'en'));
+GO
+
+-- 3.3
+ALTER TABLE Catalog.Item
+ADD
+    Featured BIT NOT NULL
+        CONSTRAINT DF_FET_ITM DEFAULT 0;
+GO
+
+-- 3.4
+ALTER TABLE Logistics.Warehouse DROP CONSTRAINT Ch_Cap_War;
+GO
+EXEC sp_rename 'Auctions.Bid.IpAdrr', 'DeviceIp', 'COLUMN';
+EXEC sp_rename 'Logistics.Warehouse.Capacity', 'MaxItems', 'COLUMN';
+GO
+
+-- 3.5
+ALTER TABLE Accounts.Member ALTER COLUMN FullName NVARCHAR(150) NOT NULL;
+GO
+
+-- 3.6
+ALTER TABLE Logistics.Warehouse ALTER COLUMN MaxItems SMALLINT NOT NULL;
+GO
+ALTER TABLE Logistics.Warehouse ADD CONSTRAINT Ch_Cap_War CHECK (MaxItems > 0);
+GO
+
+-- 3.7
+ALTER TABLE Catalog.Catalogue DROP CONSTRAINT CH_COM_CAT;
+ALTER TABLE Catalog.Catalogue ADD CONSTRAINT CH_UPCOM_CAT CHECK (Commission BETWEEN 0 AND 25);
+GO
+
+-- 3.8
+ALTER TABLE Auctions.Auction DROP CONSTRAINT CH_ST_AC, DF_ST_AC;
+ALTER TABLE Auctions.Auction
+ADD
+    CONSTRAINT CH_UPST_AC CHECK (Status IN ('PendingReview', 'Draft', 'Live', 'Ended', 'Cancelled')),
+    CONSTRAINT DF_ST_AC DEFAULT 'PendingReview' FOR Status;
+GO
+
+-- 3.9
+-- WITH NOCHECK is used because existing rows may not satisfy BuyNow > StrPrice yet
+ALTER TABLE Auctions.Auction ADD BuyNow DECIMAL(12,2) NULL;
+GO
+ALTER TABLE Auctions.Auction WITH NOCHECK
+ADD CONSTRAINT CH_BN_BID CHECK (BuyNow > StrPrice);
+GO
+
+-- 3.10
+ALTER TABLE Accounts.Member ADD CONSTRAINT U_PH_MEMB UNIQUE (Phone);
+GO
+
+-- 3.11
+ALTER TABLE Accounts.Member DROP CONSTRAINT DF_Member_IsVerified;
+ALTER TABLE Accounts.Member ADD VerifiedAt DATETIMEOFFSET NULL;
+ALTER TABLE Accounts.Member DROP COLUMN IsVerified;
+GO
+
+-- 3.12
+CREATE SCHEMA Marketing;
+GO
+ALTER SCHEMA Marketing TRANSFER Auctions.Follower;
+GO
