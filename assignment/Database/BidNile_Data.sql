@@ -1,0 +1,135 @@
+﻿USE [BidNile];
+GO
+
+SET IDENTITY_INSERT [Accounts].[City] ON;
+INSERT [Accounts].[City] ([Id], [Name], [CountryCode]) VALUES (1, N'Alexandria', N'EG');
+INSERT [Accounts].[City] ([Id], [Name], [CountryCode]) VALUES (2, N'Cairo', N'EG');
+INSERT [Accounts].[City] ([Id], [Name], [CountryCode]) VALUES (4, N'Dubai', N'AE');
+INSERT [Accounts].[City] ([Id], [Name], [CountryCode]) VALUES (3, N'Giza', N'EG');
+INSERT [Accounts].[City] ([Id], [Name], [CountryCode]) VALUES (5, N'Riyadh', N'SA');
+SET IDENTITY_INSERT [Accounts].[City] OFF;
+GO
+
+INSERT [Accounts].[Member] ([Id], [FullName], [Email], [Phone], [NationalId], [BirthDate], [RegisteredAt], [CityId], [InvitedByMemberId], [AppLan], [VerifiedAt]) VALUES (N'11111111-1111-1111-1111-111111111101', N'Mariam Hamdi', N'mariam.hamdi@example.com', N'201001112201    ', N'30409190200101', CAST(N'2004-09-19' AS Date), CAST(N'2026-01-10T10:00:00.0000000+02:00' AS DateTimeOffset), 1, NULL, N'ar', CAST(N'2026-01-10T10:15:00.0000000+02:00' AS DateTimeOffset));
+INSERT [Accounts].[Member] ([Id], [FullName], [Email], [Phone], [NationalId], [BirthDate], [RegisteredAt], [CityId], [InvitedByMemberId], [AppLan], [VerifiedAt]) VALUES (N'11111111-1111-1111-1111-111111111102', N'Omar Hassan', N'omar.hassan@example.com', N'201001112202    ', N'29805120100102', CAST(N'1998-05-12' AS Date), CAST(N'2026-01-12T11:30:00.0000000+02:00' AS DateTimeOffset), 2, N'11111111-1111-1111-1111-111111111101', N'en', CAST(N'2026-01-12T12:00:00.0000000+02:00' AS DateTimeOffset));
+INSERT [Accounts].[Member] ([Id], [FullName], [Email], [Phone], [NationalId], [BirthDate], [RegisteredAt], [CityId], [InvitedByMemberId], [AppLan], [VerifiedAt]) VALUES (N'11111111-1111-1111-1111-111111111103', N'Salma Mostafa', N'salma.mostafa@example.com', N'201001112203    ', N'30103200200103', CAST(N'2001-03-20' AS Date), CAST(N'2026-01-15T14:20:00.0000000+02:00' AS DateTimeOffset), 1, N'11111111-1111-1111-1111-111111111101', N'ar', CAST(N'2026-01-15T14:45:00.0000000+02:00' AS DateTimeOffset));
+INSERT [Accounts].[Member] ([Id], [FullName], [Email], [Phone], [NationalId], [BirthDate], [RegisteredAt], [CityId], [InvitedByMemberId], [AppLan], [VerifiedAt]) VALUES (N'11111111-1111-1111-1111-111111111104', N'Kareem Adel', N'kareem.adel@example.com', N'201001112204    ', N'29511052100104', CAST(N'1995-11-05' AS Date), CAST(N'2026-01-18T09:10:00.0000000+02:00' AS DateTimeOffset), 3, NULL, N'en', NULL);
+INSERT [Accounts].[Member] ([Id], [FullName], [Email], [Phone], [NationalId], [BirthDate], [RegisteredAt], [CityId], [InvitedByMemberId], [AppLan], [VerifiedAt]) VALUES (N'11111111-1111-1111-1111-111111111105', N'Nourhan Tarek', N'nourhan.tarek@example.com', N'201001112205    ', N'30207140200105', CAST(N'2002-07-14' AS Date), CAST(N'2026-02-01T16:00:00.0000000+03:00' AS DateTimeOffset), 4, N'11111111-1111-1111-1111-111111111102', N'en', CAST(N'2026-02-01T16:30:00.0000000+03:00' AS DateTimeOffset));
+INSERT [Accounts].[Member] ([Id], [FullName], [Email], [Phone], [NationalId], [BirthDate], [RegisteredAt], [CityId], [InvitedByMemberId], [AppLan], [VerifiedAt]) VALUES (N'11111111-1111-1111-1111-111111111106', N'Youssef Samir', N'youssef.samir@example.com', N'201001112206    ', N'29702280100106', CAST(N'1997-02-28' AS Date), CAST(N'2026-02-05T12:40:00.0000000+03:00' AS DateTimeOffset), 5, N'11111111-1111-1111-1111-111111111104', N'ar', CAST(N'2026-02-05T13:00:00.0000000+03:00' AS DateTimeOffset));
+INSERT [Accounts].[Member] ([Id], [FullName], [Email], [Phone], [NationalId], [BirthDate], [RegisteredAt], [CityId], [InvitedByMemberId], [AppLan], [VerifiedAt]) VALUES (N'11111111-1111-1111-1111-111111111107', N'Aya Mahmoud', N'aya.mahmoud@example.com', N'201001112207    ', N'30012010200107', CAST(N'2000-12-01' AS Date), CAST(N'2026-02-10T18:05:00.0000000+02:00' AS DateTimeOffset), 2, NULL, N'ar', CAST(N'2026-02-10T18:20:00.0000000+02:00' AS DateTimeOffset));
+INSERT [Accounts].[Member] ([Id], [FullName], [Email], [Phone], [NationalId], [BirthDate], [RegisteredAt], [CityId], [InvitedByMemberId], [AppLan], [VerifiedAt]) VALUES (N'11111111-1111-1111-1111-111111111108', N'Ziad Ashraf', N'ziad.ashraf@example.com', N'201001112208    ', N'29908191800108', CAST(N'1999-08-19' AS Date), CAST(N'2026-02-14T08:50:00.0000000+02:00' AS DateTimeOffset), 1, N'11111111-1111-1111-1111-111111111103', N'en', NULL);
+INSERT [Accounts].[Member] ([Id], [FullName], [Email], [Phone], [NationalId], [BirthDate], [RegisteredAt], [CityId], [InvitedByMemberId], [AppLan], [VerifiedAt]) VALUES (N'11111111-1111-1111-1111-111111111109', N'Farida Sherif', N'farida.sherif@example.com', N'201001112209    ', N'30304110100109', CAST(N'2003-04-11' AS Date), CAST(N'2026-02-20T15:25:00.0000000+03:00' AS DateTimeOffset), 4, N'11111111-1111-1111-1111-111111111105', N'ar', CAST(N'2026-02-20T15:40:00.0000000+03:00' AS DateTimeOffset));
+INSERT [Accounts].[Member] ([Id], [FullName], [Email], [Phone], [NationalId], [BirthDate], [RegisteredAt], [CityId], [InvitedByMemberId], [AppLan], [VerifiedAt]) VALUES (N'11111111-1111-1111-1111-111111111110', N'Tamer Magdy', N'tamer.magdy@example.com', N'201001112210    ', N'29406300100110', CAST(N'1994-06-30' AS Date), CAST(N'2026-02-25T19:10:00.0000000+02:00' AS DateTimeOffset), 3, NULL, N'ar', CAST(N'2026-02-25T19:30:00.0000000+02:00' AS DateTimeOffset));
+GO
+
+INSERT [Accounts].[Wallet] ([MemberId], [Balance], [HeldAmount], [Code], [LastUpdatedAt]) VALUES (N'11111111-1111-1111-1111-111111111101', CAST(25000.00 AS Decimal(12, 2)), CAST(3500.00 AS Decimal(12, 2)), N'EGP', CAST(N'2026-03-01T10:00:00.0000000' AS DateTime2));
+INSERT [Accounts].[Wallet] ([MemberId], [Balance], [HeldAmount], [Code], [LastUpdatedAt]) VALUES (N'11111111-1111-1111-1111-111111111102', CAST(18000.00 AS Decimal(12, 2)), CAST(2000.00 AS Decimal(12, 2)), N'EGP', CAST(N'2026-03-01T10:05:00.0000000' AS DateTime2));
+INSERT [Accounts].[Wallet] ([MemberId], [Balance], [HeldAmount], [Code], [LastUpdatedAt]) VALUES (N'11111111-1111-1111-1111-111111111103', CAST(12500.00 AS Decimal(12, 2)), CAST(0.00 AS Decimal(12, 2)), N'EGP', CAST(N'2026-03-01T10:10:00.0000000' AS DateTime2));
+INSERT [Accounts].[Wallet] ([MemberId], [Balance], [HeldAmount], [Code], [LastUpdatedAt]) VALUES (N'11111111-1111-1111-1111-111111111104', CAST(40000.00 AS Decimal(12, 2)), CAST(7500.00 AS Decimal(12, 2)), N'EGP', CAST(N'2026-03-01T10:15:00.0000000' AS DateTime2));
+INSERT [Accounts].[Wallet] ([MemberId], [Balance], [HeldAmount], [Code], [LastUpdatedAt]) VALUES (N'11111111-1111-1111-1111-111111111105', CAST(9500.00 AS Decimal(12, 2)), CAST(1200.00 AS Decimal(12, 2)), N'EGP', CAST(N'2026-03-01T10:20:00.0000000' AS DateTime2));
+INSERT [Accounts].[Wallet] ([MemberId], [Balance], [HeldAmount], [Code], [LastUpdatedAt]) VALUES (N'11111111-1111-1111-1111-111111111106', CAST(15000.00 AS Decimal(12, 2)), CAST(1500.00 AS Decimal(12, 2)), N'EGP', CAST(N'2026-03-01T10:25:00.0000000' AS DateTime2));
+INSERT [Accounts].[Wallet] ([MemberId], [Balance], [HeldAmount], [Code], [LastUpdatedAt]) VALUES (N'11111111-1111-1111-1111-111111111107', CAST(8000.00 AS Decimal(12, 2)), CAST(500.00 AS Decimal(12, 2)), N'EGP', CAST(N'2026-03-01T10:30:00.0000000' AS DateTime2));
+INSERT [Accounts].[Wallet] ([MemberId], [Balance], [HeldAmount], [Code], [LastUpdatedAt]) VALUES (N'11111111-1111-1111-1111-111111111108', CAST(22000.00 AS Decimal(12, 2)), CAST(4000.00 AS Decimal(12, 2)), N'EGP', CAST(N'2026-03-01T10:35:00.0000000' AS DateTime2));
+INSERT [Accounts].[Wallet] ([MemberId], [Balance], [HeldAmount], [Code], [LastUpdatedAt]) VALUES (N'11111111-1111-1111-1111-111111111109', CAST(6000.00 AS Decimal(12, 2)), CAST(0.00 AS Decimal(12, 2)), N'EGP', CAST(N'2026-03-01T10:40:00.0000000' AS DateTime2));
+INSERT [Accounts].[Wallet] ([MemberId], [Balance], [HeldAmount], [Code], [LastUpdatedAt]) VALUES (N'11111111-1111-1111-1111-111111111110', CAST(50000.00 AS Decimal(12, 2)), CAST(10000.00 AS Decimal(12, 2)), N'EGP', CAST(N'2026-03-01T10:45:00.0000000' AS DateTime2));
+GO
+
+SET IDENTITY_INSERT [Logistics].[Warehouse] ON;
+INSERT [Logistics].[Warehouse] ([Id], [Name], [Latitude], [Longitude], [MaxItems], [ManagedId], [StartMang], [CityId]) VALUES (1, N'Alexandria Port Hub', 31.2001, 29.9187, 1500, NULL, NULL, 1);
+INSERT [Logistics].[Warehouse] ([Id], [Name], [Latitude], [Longitude], [MaxItems], [ManagedId], [StartMang], [CityId]) VALUES (2, N'Maadi Central Depot', 29.9602, 31.2569, 2000, N'11111111-1111-1111-1111-111111111104', CAST(N'2026-01-20' AS Date), 2);
+INSERT [Logistics].[Warehouse] ([Id], [Name], [Latitude], [Longitude], [MaxItems], [ManagedId], [StartMang], [CityId]) VALUES (3, N'Smart Village Storage', 30.0715, 31.0195, 1200, N'11111111-1111-1111-1111-111111111106', CAST(N'2026-01-25' AS Date), 3);
+INSERT [Logistics].[Warehouse] ([Id], [Name], [Latitude], [Longitude], [MaxItems], [ManagedId], [StartMang], [CityId]) VALUES (4, N'Jebel Ali Logistics', 25.0113, 55.0612, 2500, N'11111111-1111-1111-1111-111111111108', CAST(N'2026-02-01' AS Date), 4);
+INSERT [Logistics].[Warehouse] ([Id], [Name], [Latitude], [Longitude], [MaxItems], [ManagedId], [StartMang], [CityId]) VALUES (5, N'Olaya Distribution Center', 24.7136, 46.6753, 1800, N'11111111-1111-1111-1111-111111111110', CAST(N'2026-02-05' AS Date), 5);
+SET IDENTITY_INSERT [Logistics].[Warehouse] OFF;
+GO
+
+INSERT [Logistics].[Employee] ([MemId], [WareId]) VALUES (N'11111111-1111-1111-1111-111111111102', 1);
+INSERT [Logistics].[Employee] ([MemId], [WareId]) VALUES (N'11111111-1111-1111-1111-111111111104', 2);
+INSERT [Logistics].[Employee] ([MemId], [WareId]) VALUES (N'11111111-1111-1111-1111-111111111106', 3);
+INSERT [Logistics].[Employee] ([MemId], [WareId]) VALUES (N'11111111-1111-1111-1111-111111111108', 4);
+INSERT [Logistics].[Employee] ([MemId], [WareId]) VALUES (N'11111111-1111-1111-1111-111111111110', 5);
+GO
+
+SET IDENTITY_INSERT [Catalog].[Catalogue] ON;
+INSERT [Catalog].[Catalogue] ([Id], [Code], [NameEg], [NameAr], [Commission], [ParentCt]) VALUES (1, N'ELC', N'Electronics', N'إلكترونيات', CAST(10.00 AS Decimal(4, 2)), NULL);
+INSERT [Catalog].[Catalogue] ([Id], [Code], [NameEg], [NameAr], [Commission], [ParentCt]) VALUES (2, N'FAS', N'Fashion', N'أزياء وملابس', CAST(15.00 AS Decimal(4, 2)), NULL);
+INSERT [Catalog].[Catalogue] ([Id], [Code], [NameEg], [NameAr], [Commission], [ParentCt]) VALUES (3, N'PHN', N'Smartphones', N'هواتف ذكية', CAST(8.50 AS Decimal(4, 2)), 1);
+INSERT [Catalog].[Catalogue] ([Id], [Code], [NameEg], [NameAr], [Commission], [ParentCt]) VALUES (4, N'WTC', N'Watches', N'ساعات', CAST(12.00 AS Decimal(4, 2)), 2);
+INSERT [Catalog].[Catalogue] ([Id], [Code], [NameEg], [NameAr], [Commission], [ParentCt]) VALUES (5, N'HOM', N'Home Appliances', N'أجهزة منزلية', CAST(9.00 AS Decimal(4, 2)), 1);
+SET IDENTITY_INSERT [Catalog].[Catalogue] OFF;
+GO
+
+SET IDENTITY_INSERT [Catalog].[Item] ON;
+INSERT [Catalog].[Item] ([Id], [Title], [Score], [Description], [SpecJson], [SellerId], [CATId], [WRHId], [ListDate], [InspId], [Featured]) VALUES (1, N'iPhone 15 Pro Max 256GB', 9, N'Flagship smartphone in great condition', N'{"brand":"Apple","storage_gb":256,"warranty_months":12}', N'11111111-1111-1111-1111-111111111101', 3, 1, CAST(N'2026-03-02T10:00:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111102', 1);
+INSERT [Catalog].[Item] ([Id], [Title], [Score], [Description], [SpecJson], [SellerId], [CATId], [WRHId], [ListDate], [InspId], [Featured]) VALUES (2, N'Classic Leather Chronograph', 8, N'Original leather strap watch', N'{"material":"Genuine Leather","dial_color":"Black","water_resistant":true}', N'11111111-1111-1111-1111-111111111103', 4, 2, CAST(N'2026-03-02T11:30:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111104', 1);
+INSERT [Catalog].[Item] ([Id], [Title], [Score], [Description], [SpecJson], [SellerId], [CATId], [WRHId], [ListDate], [InspId], [Featured]) VALUES (3, N'Samsung Galaxy S24 Ultra', 9, N'Dual SIM titanium frame', N'{"brand":"Samsung","ram_gb":12,"color":"Titanium Gray"}', N'11111111-1111-1111-1111-111111111105', 3, 1, CAST(N'2026-03-03T09:00:00.0000000+03:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111102', 0);
+INSERT [Catalog].[Item] ([Id], [Title], [Score], [Description], [SpecJson], [SellerId], [CATId], [WRHId], [ListDate], [InspId], [Featured]) VALUES (4, N'Vintage Linen Blazer', 7, N'Lightweight summer jacket', N'{"material":"Linen","size":"L","color":"Beige"}', N'11111111-1111-1111-1111-111111111107', 2, 3, CAST(N'2026-03-03T13:15:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111106', 0);
+INSERT [Catalog].[Item] ([Id], [Title], [Score], [Description], [SpecJson], [SellerId], [CATId], [WRHId], [ListDate], [InspId], [Featured]) VALUES (5, N'Dyson V15 Detect Vacuum', 10, N'Cordless stick vacuum cleaner', N'{"brand":"Dyson","battery_mins":60,"cordless":true}', N'11111111-1111-1111-1111-111111111109', 5, 4, CAST(N'2026-03-04T15:45:00.0000000+03:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111108', 1);
+INSERT [Catalog].[Item] ([Id], [Title], [Score], [Description], [SpecJson], [SellerId], [CATId], [WRHId], [ListDate], [InspId], [Featured]) VALUES (6, N'Sony WH-1000XM5 Headphones', 9, N'Noise cancelling wireless headphones', N'{"brand":"Sony","anc":true,"color":"Midnight Blue"}', N'11111111-1111-1111-1111-111111111102', 1, 5, CAST(N'2026-03-05T12:00:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111110', 0);
+SET IDENTITY_INSERT [Catalog].[Item] OFF;
+GO
+
+INSERT [Catalog].[Photo] ([Position], [ItmId], [Url], [MainPh]) VALUES (1, 1, N'https://cdn.bidnile.example/items/1/main.jpg', 1);
+INSERT [Catalog].[Photo] ([Position], [ItmId], [Url], [MainPh]) VALUES (1, 2, N'https://cdn.bidnile.example/items/2/main.jpg', 1);
+INSERT [Catalog].[Photo] ([Position], [ItmId], [Url], [MainPh]) VALUES (1, 3, N'https://cdn.bidnile.example/items/3/main.jpg', 1);
+INSERT [Catalog].[Photo] ([Position], [ItmId], [Url], [MainPh]) VALUES (1, 4, N'https://cdn.bidnile.example/items/4/main.jpg', 1);
+INSERT [Catalog].[Photo] ([Position], [ItmId], [Url], [MainPh]) VALUES (2, 1, N'https://cdn.bidnile.example/items/1/back.jpg', 0);
+GO
+
+INSERT [Auctions].[Auction] ([Id], [ITID], [StrPrice], [ResPric], [BidIncr], [Status], [StrDate], [EndDate], [BuyNow]) VALUES (1, 1, CAST(30000.00 AS Decimal(12, 2)), CAST(34000.00 AS Decimal(12, 2)), 500, N'Live', CAST(N'2026-03-06T10:00:00.0000000+02:00' AS DateTimeOffset), CAST(N'2026-03-10T10:00:00.0000000+02:00' AS DateTimeOffset), CAST(38000.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Auction] ([Id], [ITID], [StrPrice], [ResPric], [BidIncr], [Status], [StrDate], [EndDate], [BuyNow]) VALUES (2, 2, CAST(4000.00 AS Decimal(12, 2)), CAST(5000.00 AS Decimal(12, 2)), 100, N'Ended', CAST(N'2026-02-20T09:00:00.0000000+02:00' AS DateTimeOffset), CAST(N'2026-02-25T09:00:00.0000000+02:00' AS DateTimeOffset), CAST(6500.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Auction] ([Id], [ITID], [StrPrice], [ResPric], [BidIncr], [Status], [StrDate], [EndDate], [BuyNow]) VALUES (3, 3, CAST(28000.00 AS Decimal(12, 2)), NULL, 500, N'PendingReview', CAST(N'2026-03-08T12:00:00.0000000+03:00' AS DateTimeOffset), CAST(N'2026-03-12T12:00:00.0000000+03:00' AS DateTimeOffset), NULL);
+INSERT [Auctions].[Auction] ([Id], [ITID], [StrPrice], [ResPric], [BidIncr], [Status], [StrDate], [EndDate], [BuyNow]) VALUES (4, 4, CAST(1500.00 AS Decimal(12, 2)), CAST(2000.00 AS Decimal(12, 2)), 50, N'Draft', CAST(N'2026-03-10T14:00:00.0000000+02:00' AS DateTimeOffset), CAST(N'2026-03-15T14:00:00.0000000+02:00' AS DateTimeOffset), CAST(2500.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Auction] ([Id], [ITID], [StrPrice], [ResPric], [BidIncr], [Status], [StrDate], [EndDate], [BuyNow]) VALUES (5, 5, CAST(12000.00 AS Decimal(12, 2)), CAST(14000.00 AS Decimal(12, 2)), 250, N'Cancelled', CAST(N'2026-03-01T08:00:00.0000000+03:00' AS DateTimeOffset), CAST(N'2026-03-04T08:00:00.0000000+03:00' AS DateTimeOffset), CAST(16500.00 AS Decimal(12, 2)));
+GO
+
+SET IDENTITY_INSERT [Auctions].[Bid] ON;
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (1, N'192.168.1.10', CAST(N'2026-03-06T10:05:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111102', 1, CAST(30500.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (2, N'192.168.1.11', CAST(N'2026-03-06T10:10:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111103', 1, CAST(31000.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (3, N'192.168.1.12', CAST(N'2026-03-06T10:15:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111104', 1, CAST(31500.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (4, N'192.168.1.13', CAST(N'2026-03-06T10:20:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111105', 1, CAST(32000.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (5, N'192.168.1.14', CAST(N'2026-03-06T10:25:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111106', 1, CAST(32500.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (6, N'192.168.1.15', CAST(N'2026-03-06T10:30:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111107', 1, CAST(33000.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (7, N'192.168.1.16', CAST(N'2026-03-06T10:35:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111108', 1, CAST(33500.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (8, N'192.168.1.17', CAST(N'2026-03-06T10:40:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111109', 1, CAST(34000.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (9, N'192.168.1.18', CAST(N'2026-03-06T10:45:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111110', 1, CAST(34500.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (10, N'192.168.1.19', CAST(N'2026-03-06T10:50:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111102', 1, CAST(35000.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (11, N'10.0.0.11', CAST(N'2026-02-20T10:00:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111101', 2, CAST(4100.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (12, N'10.0.0.12', CAST(N'2026-02-20T10:10:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111104', 2, CAST(4200.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (13, N'10.0.0.13', CAST(N'2026-02-20T10:20:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111105', 2, CAST(4300.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (14, N'10.0.0.14', CAST(N'2026-02-20T10:30:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111106', 2, CAST(4400.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (15, N'10.0.0.15', CAST(N'2026-02-20T10:40:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111107', 2, CAST(4500.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (16, N'10.0.0.16', CAST(N'2026-02-20T10:50:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111108', 2, CAST(4600.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (17, N'10.0.0.17', CAST(N'2026-02-20T11:00:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111109', 2, CAST(4700.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (18, N'10.0.0.18', CAST(N'2026-02-20T11:10:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111110', 2, CAST(4800.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (19, N'10.0.0.19', CAST(N'2026-02-20T11:20:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111102', 2, CAST(4900.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (20, N'10.0.0.20', CAST(N'2026-02-20T11:30:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111104', 2, CAST(5000.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (21, N'172.16.0.21', CAST(N'2026-03-08T13:00:00.0000000+03:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111101', 3, CAST(28500.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (22, N'172.16.0.22', CAST(N'2026-03-08T13:05:00.0000000+03:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111102', 3, CAST(29000.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (23, N'172.16.0.23', CAST(N'2026-03-08T13:10:00.0000000+03:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111103', 3, CAST(29500.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (24, N'172.16.0.24', CAST(N'2026-03-08T13:15:00.0000000+03:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111104', 3, CAST(30000.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (25, N'172.16.0.25', CAST(N'2026-03-08T13:20:00.0000000+03:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111106', 3, CAST(30500.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (26, N'172.16.0.26', CAST(N'2026-03-08T13:25:00.0000000+03:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111107', 3, CAST(31000.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (27, N'172.16.0.27', CAST(N'2026-03-08T13:30:00.0000000+03:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111108', 3, CAST(31500.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (28, N'172.16.0.28', CAST(N'2026-03-08T13:35:00.0000000+03:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111109', 3, CAST(32000.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (29, N'172.16.0.29', CAST(N'2026-03-08T13:40:00.0000000+03:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111110', 3, CAST(32500.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (30, N'172.16.0.30', CAST(N'2026-03-08T13:45:00.0000000+03:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111102', 3, CAST(33000.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (31, N'192.168.2.31', CAST(N'2026-03-10T15:00:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111101', 4, CAST(1550.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (32, N'192.168.2.32', CAST(N'2026-03-10T15:05:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111102', 4, CAST(1600.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (33, N'192.168.2.33', CAST(N'2026-03-10T15:10:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111104', 4, CAST(1650.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (34, N'192.168.2.34', CAST(N'2026-03-10T15:15:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111105', 4, CAST(1700.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (35, N'192.168.2.35', CAST(N'2026-03-10T15:20:00.0000000+02:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111106', 4, CAST(1750.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (36, N'192.168.2.36', CAST(N'2026-03-01T09:00:00.0000000+03:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111101', 5, CAST(12250.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (37, N'192.168.2.37', CAST(N'2026-03-01T09:10:00.0000000+03:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111102', 5, CAST(12500.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (38, N'192.168.2.38', CAST(N'2026-03-01T09:20:00.0000000+03:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111104', 5, CAST(12750.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (39, N'192.168.2.39', CAST(N'2026-03-01T09:30:00.0000000+03:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111106', 5, CAST(13000.00 AS Decimal(12, 2)));
+INSERT [Auctions].[Bid] ([Id], [DeviceIp], [PlacDate], [MbId], [AcId], [Amount]) VALUES (40, N'192.168.2.40', CAST(N'2026-03-01T09:40:00.0000000+03:00' AS DateTimeOffset), N'11111111-1111-1111-1111-111111111108', 5, CAST(13250.00 AS Decimal(12, 2)));
+SET IDENTITY_INSERT [Auctions].[Bid] OFF;
+GO
+
+INSERT [Marketing].[Follower] ([MfId], [AcId], [StrtFoll]) VALUES (N'11111111-1111-1111-1111-111111111102', 1, CAST(N'2026-03-06T09:30:00.0000000+02:00' AS DateTimeOffset));
+INSERT [Marketing].[Follower] ([MfId], [AcId], [StrtFoll]) VALUES (N'11111111-1111-1111-1111-111111111103', 1, CAST(N'2026-03-06T09:45:00.0000000+02:00' AS DateTimeOffset));
+INSERT [Marketing].[Follower] ([MfId], [AcId], [StrtFoll]) VALUES (N'11111111-1111-1111-1111-111111111105', 2, CAST(N'2026-02-20T08:30:00.0000000+02:00' AS DateTimeOffset));
+INSERT [Marketing].[Follower] ([MfId], [AcId], [StrtFoll]) VALUES (N'11111111-1111-1111-1111-111111111107', 3, CAST(N'2026-03-08T11:00:00.0000000+03:00' AS DateTimeOffset));
+INSERT [Marketing].[Follower] ([MfId], [AcId], [StrtFoll]) VALUES (N'11111111-1111-1111-1111-111111111109', 4, CAST(N'2026-03-10T13:00:00.0000000+02:00' AS DateTimeOffset));
+GO
